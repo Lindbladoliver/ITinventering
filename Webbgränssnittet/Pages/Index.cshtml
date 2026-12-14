@@ -1,0 +1,68 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "IT-inventering";
+}
+
+<div class="container mt-5">
+    <h1>IT-inventering</h1>
+    <p>Översikt över organisationens datorer och tillhörande information.</p>
+
+    <hr />
+
+    <h2>Datoröversikt</h2>
+    <form method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text"
+                   name="Sokning"
+                   value="@Model.Sokning"
+                   class="form-control"
+                   placeholder="Sök efter dator, serienummer, användare eller avdelning" />
+
+            <button type="submit" class="btn btn-primary">
+                Sök
+            </button>
+
+            <a href="/" class="btn btn-secondary">
+                Rensa
+            </a>
+        </div>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Datornamn</th>
+                <th>Serienummer</th>
+                <th>Användare</th>
+                <th>Avdelning</th>
+                <th>Operativsystem</th>
+                <th>Version</th>
+                <th>Hårdvara</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var dator in Model.Datorer)
+            {
+                <tr>
+                    <td>@dator.Datornamn</td>
+                    <td>@dator.Serienummer</td>
+                    <td>@dator.Anvandare?.Namn</td>
+                    <td>@dator.Anvandare?.Avdelning</td>
+                    <td>@dator.Operativsystem?.Namn</td>
+                    <td>@dator.Operativsystem?.Version</td>
+                    <td>
+                        @foreach (var hardvara in dator.Hardvara)
+                        {
+                            <div>
+                                @hardvara.Komponent:
+                                @hardvara.Tillverkare
+                                @hardvara.Modell
+                            </div>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
